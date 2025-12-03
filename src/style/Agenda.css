@@ -1,0 +1,887 @@
+/* =========================================================
+   01 — BASE: tipografias e seletores globais
+   ========================================================= */
+h1 {
+  font-family: sans-serif;
+}
+
+h3 {
+  font-family: sans-serif;
+  color: #247881;
+}
+
+label {
+  font-family: sans-serif;
+  font-weight: bold;
+}
+
+p {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.container {
+  display: flex;
+}
+
+/* =========================================================
+   02 — HEADER / NAV: topo, logo e menu
+   ========================================================= */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background-color: #00a65a;
+  height: 50px;
+  position: relative;
+  z-index: 999;
+
+  .nav-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+
+    .logo1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-left: 6%;
+
+      & img {
+        width: 45px;
+        height: 45px;
+      }
+    }
+
+    h2 {
+      color: white;
+    }
+
+    & ul {
+      display: inline-flex;
+      gap: 25px;
+      align-items: center;
+      margin-right: 20px;
+      padding: 8px;
+      color: white;
+    }
+
+    & ul li {
+      list-style: none;
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+    }
+
+    & li:hover {
+      cursor: pointer;
+    }
+
+    & img {
+      width: 30px;
+      height: 30px;
+      filter: brightness(0) invert(1);
+    }
+  }
+}
+
+/* =========================================================
+   03 — FORMULÁRIO: layout, inputs e comportamento do form
+   ========================================================= */
+.form-agendar {
+  background-color: #1f2937;
+  display: flex;
+  align-items: center;
+  min-width: 320px;
+  flex-direction: column;
+  width: 25%;
+  height: 100vh;
+  overflow-y: auto;
+
+  h1 {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+    color: white;
+  }
+
+  label {
+    margin: 0.5rem;
+    color: #fff;
+  }
+
+  span {
+    color: rgba(255, 0, 0, 0.667);
+  }
+
+  input,
+  select {
+    width: 90%;
+    max-width: 400px;
+    padding: 0.4rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    outline: none;
+  }
+
+  textarea {
+    width: 90%;
+    max-width: 400px;
+    padding: 2rem 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    resize: vertical;
+  }
+
+  .hora-data {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hora {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .data {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .input-data {
+    width: 90%;
+    padding: 0.2rem 1rem;
+  }
+
+  .input-hora {
+    width: 100%;
+    padding: 0.2rem 1rem;
+  }
+
+  .button-agendar {
+    width: 100px;
+    padding: 0.5rem;
+    margin: 2rem;
+    border-radius: 10px;
+    background-color: rgb(68, 252, 132);
+  }
+
+  .button-agendar:hover {
+    cursor: pointer;
+    background-color: rgb(39, 159, 81);
+  }
+
+  small {
+    color: rgb(221, 44, 44);
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   04 — CONTAINER SERVIÇOS: área principal de agendamentos
+   ========================================================= */
+.container-servicos {
+  background-color: #ecf0f5;
+  width: 75%;
+  position: relative;
+  z-index: 1;
+
+  & h1 {
+    font-size: 20px;
+    padding: 1rem;
+  }
+
+  .iconCadastro {
+    display: none;
+  }
+
+  .painel-agendados {
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #fff;
+    width: 98%;
+    height: 80vh;
+    margin: 0 auto;
+    border-radius: 20px;
+
+    .container-filtro {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+
+      .filtro {
+        margin: 1rem;
+      }
+
+      .filtro label {
+        margin: 0.5rem;
+      }
+
+      .pesquisa {
+        margin: 1rem;
+      }
+
+      .pesquisa label {
+        margin: 0.5rem;
+      }
+
+      .select-filtro {
+        width: 130px;
+        padding: 4px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background-color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      .select-filtro:hover {
+        border-color: #00a65a;
+      }
+
+      .select-filtro:focus {
+        border-color: #00a65a;
+        box-shadow: 0 0 0 3px rgba(0, 166, 90, 0.2);
+      }
+
+      input {
+        margin-right: 18px;
+        width: 130px;
+        padding: 4px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background-color: #fff;
+        font-size: 14px;
+        cursor: auto;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      input:hover {
+        border-color: #00a65a;
+      }
+
+      input:focus {
+        border-color: #00a65a;
+        box-shadow: 0 0 0 3px rgba(0, 166, 90, 0.2);
+      }
+    }
+
+    .categorias,
+    .agendamentos .servico-agendado {
+      margin-left: 15px;
+      width: calc(100% - 5px);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+      gap: 10px;
+      align-items: center;
+      border-radius: 20px;
+    }
+
+    .container-categorias {
+      display: flex;
+    }
+
+    .container-categorias .indicativos {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .categorias {
+      padding: 10px 0;
+      font-weight: bold;
+      margin-right: 40px;
+    }
+
+    .categorias label {
+      margin-left: 5px;
+    }
+
+    .agendamentos .servico-agendado {
+      padding: 8px 0;
+    }
+
+    .area-cards {
+      margin: 0 auto;
+      margin-right: 20px;
+    }
+
+    .agendamentos-miniPizza .area-cards .card-grafico {
+      width: 100%;
+    }
+
+    .area-cards .pizza-card .card {
+      min-width: 100%;
+      justify-content: center;
+    }
+
+    .agendamentos-miniPizza {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .agendamentos {
+      flex: 1;
+    }
+
+    .agendamento-item {
+      width: 94%;
+    }
+
+    .agendamentos .agendamento-item .detalhes-servico {
+      width: 99.4%;
+    }
+
+    .agendamentos .servico-agendado p {
+      padding: 6px 0px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      white-space: normal;
+      word-break: break-word;
+      margin-left: 5px;
+    }
+
+    .agendamentos .servico-agendado .valor {
+      word-break: keep-all;
+    }
+
+    .agendamentos .servico-agendado:hover {
+      background-color: #ecf0f5;
+      cursor: pointer;
+    }
+
+    .seta {
+      margin-left: 35px;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .servico-agendado.aberto {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      margin-bottom: 0 !important;
+    }
+
+    .servico-agendado.aberto + .detalhes-servico {
+      margin-top: 0 !important;
+    }
+
+    .detalhes-servico {
+      display: grid;
+      gap: 15px;
+      padding: 8px 0px;
+      width: 100%;
+      background-color: #ecf0f5;
+      margin-bottom: 5px;
+      align-items: center;
+      font-size: 14px;
+      color: #555;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .detalhes-servico p {
+      margin-left: 10px;
+      margin-top: 5px;
+    }
+
+    .detalhes-servico .div-select-button select {
+      background-color: #ecf0f5;
+      margin: 5px;
+      max-width: 105px;
+      border: none;
+    }
+
+    .div-select-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .div-select-button button {
+      margin-right: 25px;
+      margin-bottom: 10px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .div-select-button button img {
+      width: 35px;
+      height: 35px;
+      display: block;
+    }
+
+    .pizza-card {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .card-grafico {
+      text-align: center;
+      width: 95%;
+      max-width: 300px;
+      min-height: 130px;
+      padding-bottom: 10px;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      background-color: #f8f8f8;
+      display: grid;
+      align-items: start;
+      margin-bottom: 15px;
+    }
+
+    .card {
+      text-align: center;
+      width: 95%;
+      max-width: 300px;
+      height: 245px;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      background-color: #f8f8f8;
+      display: grid;
+      align-items: center;
+    }
+
+    .spans-card {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-family: "Inter", sans-serif;
+      white-space: nowrap;
+    }
+
+    .icon-card {
+      margin-right: 5px;
+    }
+
+    .card .card-cl {
+      white-space: nowrap;
+      margin-bottom: 25px;
+      margin-top: 10px;
+    }
+
+    .card .card-pd {
+      white-space: nowrap;
+      margin-bottom: 25px;
+      margin-right: 9px;
+      margin-top: 10px;
+    }
+
+    .card-cancel {
+      white-space: nowrap;
+    }
+
+    .valor-card {
+      white-space: nowrap;
+    }
+  }
+}
+
+/* =========================================================
+   05 — OVERLAY E BOTÃO FECHAR (estados iniciais)
+   ========================================================= */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  display: none;
+}
+
+.btn-fecharForm {
+  display: none;
+}
+
+/* =========================================================
+   06 — RESPONSIVIDADE: pontos de quebra e ajustes móveis
+   ========================================================= */
+@media (max-width: 1400px) {
+  .container-servicos .painel-agendados .agendamentos .servico-agendado {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .categorias-container,
+  .categorias,
+  .categorias-grid {
+    display: none !important;
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto auto auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px 20px 0 0;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado .nome {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .servico-agendado .servico {
+    grid-column: 1 / -1;
+    margin-top: -8px;
+    opacity: 0.8;
+  }
+
+  .servico-agendado .data {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .servico-agendado .valor {
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .servico-agendado .seta {
+    font-size: 15px;
+  }
+}
+
+.agendamentos .agendamento-item .detalhes-servico {
+  margin-left: 15px;
+  max-width: 100%;
+  border-radius: 0 0 20px 20px;
+}
+
+@media (max-width: 1140px) {
+  .agendamentos-miniPizza {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .form-agendar {
+    width: 40%;
+    min-width: 320px;
+  }
+
+  .agendamentos-miniPizza {
+    display: flex;
+    justify-content: center;
+  }
+
+  .agendamentos {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 410px;
+  }
+
+  .agendamento-item {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado {
+    margin: 0 auto;
+  }
+
+  .container-servicos .painel-agendados {
+    width: 100%;
+  }
+
+  .area-cards {
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 50px;
+  }
+
+  .area-cards .pizza-card {
+    width: 100%;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .area-cards .pizza-card .card {
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 20px;
+  }
+
+  .area-cards .pizza-card .card .pizza {
+    margin: 0 auto;
+  }
+
+  .agendamentos-miniPizza .area-cards .card-grafico {
+    width: 100%;
+    max-width: 380px;
+    min-height: 240px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
+
+  .agendamentos-miniPizza .area-cards .card-grafico div {
+    min-height: 240px;
+    height: 240px;
+  }
+
+  .agendamentos .agendamento-item .detalhes-servico {
+    margin-left: 0px;
+    width: calc(100% - 0px);
+    border-radius: 0 0 20px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  li {
+    display: none;
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado {
+    grid-template-columns: minmax(200px, 1fr) auto auto auto;
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .painel-agendados .container-filtro .pesquisa {
+    white-space: nowrap;
+  }
+
+  .painel-agendados .container-filtro .filtro {
+    white-space: nowrap;
+  }
+
+  .painel-agendados .container-filtro .filtro .select-filtro {
+    width: 58%;
+    padding: 3px 4px;
+    margin: 0;
+  }
+
+  .painel-agendados .container-filtro .pesquisa .pesquisa-input {
+    width: 58%;
+    padding: 3px 4px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-agendar {
+    display: none;
+  }
+
+  .btn-fecharForm {
+    display: flex;
+    position: absolute;
+    right: 20px;
+    margin-top: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-fecharForm .X {
+    width: 25px;
+    height: 25px;
+    color: #ccc;
+  }
+
+  .btn-fecharForm.aberto {
+    display: flex;
+  }
+
+  .container-servicos h1 {
+    text-align: center;
+  }
+
+  .container-servicos {
+    width: 100%;
+  }
+
+  .container-servicos .painel-agendados .agendamentos {
+    margin-top: 15px;
+  }
+
+  .div-iconh1 {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .container-servicos .iconCadastro {
+    display: block;
+    position: absolute;
+    left: 20px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+  }
+
+  .form-agendar.aberto {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: auto;
+    max-height: 90vh;
+    border-radius: 12px;
+    z-index: 9999;
+  }
+
+  .overlay {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-servicos .painel-agendados .agendamentos .servico-agendado {
+    grid-template-columns: minmax(200px, 1fr) auto auto auto;
+    gap: 1px;
+    padding: 1px;
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado p {
+    font-size: 13px;
+  }
+
+  .agendamentos .agendamento-item {
+    width: 24rem;
+  }
+
+  .agendamentos-miniPizza .area-cards .card-grafico {
+    max-width: 380px;
+    min-height: 220px;
+  }
+
+  .agendamentos-miniPizza .area-cards .card-grafico div {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .area-cards .pizza-card .card {
+    width: 95%;
+  }
+
+  li {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .container-servicos .painel-agendados .agendamentos .servico-agendado {
+    grid-template-columns: minmax(150px, 0.5fr) auto auto auto;
+    gap: 0;
+    padding: 0;
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado p {
+    font-size: 12px;
+  }
+
+  .container-servicos .painel-agendados .agendamentos .servico-agendado .nome {
+    font-size: 13px;
+  }
+
+  .agendamentos .agendamento-item {
+    width: 18rem;
+  }
+
+  .agendamentos-miniPizza .area-cards .card-grafico {
+    max-width: 375px;
+    min-height: 150px;
+  }
+
+  .agendamentos-miniPizza .area-cards .card-grafico div {
+    min-height: 200px;
+    height: 220px;
+  }
+
+  .area-cards .pizza-card .card {
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .area-cards .pizza-card .card .spans-card {
+    margin: 0;
+  }
+
+  .area-cards .pizza-card .card span {
+    font-size: 12px;
+    margin-right: 10px;
+  }
+
+  .painel-agendados .container-filtro {
+    gap: 10px;
+  }
+
+  .painel-agendados .container-filtro .pesquisa label {
+    font-size: 14px;
+  }
+
+  .painel-agendados .container-filtro .filtro label {
+    font-size: 14px;
+  }
+
+  .painel-agendados .container-filtro .filtro .select-filtro {
+    width: 75%;
+    padding: 4px 3px;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .painel-agendados .container-filtro .pesquisa .pesquisa-input {
+    width: 45%;
+    padding: 3px 3px;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .div-iconh1 h1 {
+    font-size: 15px;
+  }
+  .detalhes-servico p {
+    font-size: 11px;
+  }
+}

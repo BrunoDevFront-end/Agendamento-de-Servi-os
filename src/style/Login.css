@@ -1,0 +1,143 @@
+/* ===========================
+   RESET ESPECÍFICO DO LOGIN
+   =========================== */
+.login-container * {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===========================
+   CONTAINER PRINCIPAL / FUNDO
+   =========================== */
+.login-container {
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #00ffbf 0%, #0099ff 50%, #0a0f24 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.8s ease;
+}
+
+/* ===========================
+   CARD (GLASS EFFECT)
+   =========================== */
+.login-card {
+  width: 420px;
+  padding: 45px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: slideUp 0.6s ease forwards;
+}
+
+/* ===========================
+   TÍTULO / LOGO
+   =========================== */
+.login-card .logo {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ===========================
+   GRUPO DE INPUTS
+   =========================== */
+.input-group {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.18);
+  color: white !important;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input::placeholder {
+  color: transparent;
+}
+
+/* ===========================
+   LABEL FLUTUANTE
+   =========================== */
+.input-group label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -6px;
+  left: 12px;
+  font-size: 13px;
+  color: #00ffbf;
+}
+
+.input-group input:focus {
+  border-color: #00ffbf;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===========================
+   BOTÃO DE LOGIN
+   =========================== */
+.login-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  margin-top: 10px;
+  border-radius: 14px;
+  background: #00ffbf;
+  color: #0a0f24;
+  font-weight: 800;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.login-button:hover {
+  background: #00e6ad;
+  transform: translateY(-3px);
+}
+
+/* ===========================
+   ANIMAÇÕES
+   =========================== */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
