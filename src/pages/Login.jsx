@@ -27,7 +27,14 @@ export default function Login() {
     <div className="login-container">
       <form className="login-card" onSubmit={handleLogin}>
         <h1 className="logo">ServiX</h1>
-
+        <p className="login-info">
+          Use o email: <strong>admin@servix.com</strong>
+        </p>
+        <br />
+        <p>
+          Senha: <strong>123</strong>
+        </p>
+        <br />
         <div className="input-group">
           <input
             type="email"
